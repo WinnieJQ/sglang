@@ -1,0 +1,5 @@
+{
+  "python/sglang/srt/hardware_backend/npu/attention/ascend_backend.py": "1f76c1bde4e506f542836cd93fb91d85db5fec6a1c4636ba5df326a4b2bb0726",
+  "python/sglang/srt/models/nemotron3_embedding.py": "0ca583d3d54d2753152f8fd82c42158b7233987fa722e112709aad850ea10a9e",
+  "test/registered/npu/accuracy/test_npu_nemotron3_embedding.py": "c0d66d6aa98f9abf731edae14c79e377f084f9df376598f31c9e1eec090e41f7"
+}
