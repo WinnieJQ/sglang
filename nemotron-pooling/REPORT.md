@@ -29,7 +29,7 @@ The HiDevLab A2 also served nvidia/Nemotron-3-Embed-1B-BF16 through SGLang's nat
 | Reversed | 0.999975920 | 0.000497878 | 4/4 |
 | Singleton requests | 0.999976039 | 0.000497878 | 4/4 |
 
-This run covers the pooling contribution. The accelerated encoder-attention fix is tracked separately in [#54791](https://github.com/sgl-project/sglang/pull/54791). The requested A3 instance failed to start due to capacity. A3 validation and upstream merge remain open for [Ascend/sglang#1469](https://github.com/Ascend/sglang/issues/1469).
+This run covers the pooling contribution. The accelerated encoder-attention fix is tracked separately in [#54791](https://github.com/sgl-project/sglang/pull/54791). The same pooling contribution subsequently passed on Ascend A3 at the exact PR head. [A3 results and reproduction](a3/REPORT.md). Upstream merge is pending for [Ascend/sglang#1469](https://github.com/Ascend/sglang/issues/1469).
 
 [A2 service results, including full matrices](pool-a2-native-accuracy.json) · [RTX 5090 results](cuda-report.json) · [Reference vectors](cuda-reference.npz) · [Accuracy comparison script](reproduce.py)
 
@@ -55,7 +55,7 @@ To reproduce the HTTP comparison on NPU, start the model with the settings below
 ASCEND_USE_FIA=0 ASCEND_USE_FA=0 python -m sglang.launch_server \
   --model-path /path/to/model --served-model-name nvidia/Nemotron-3-Embed-1B-BF16 \
   --device npu --attention-backend ascend --dtype bfloat16 --context-length 512 \
-  --mem-fraction-static 0.55 --max-running-requests 8 --disable-cuda-graph \
+  --mem-fraction-static 0.55 --max-running-requests 8 --disable-decode-cuda-graph --disable-prefill-cuda-graph \
   --enable-tokenizer-batch-encode --host 127.0.0.1 --port 30000
 python reproduce.py compare --card /path/to/model/README.md --reference cuda-reference.npz \
   --url http://127.0.0.1:30000 --report result.json
